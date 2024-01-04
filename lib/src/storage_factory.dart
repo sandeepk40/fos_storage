@@ -1,6 +1,6 @@
+import "../storage_manager.dart";
 import "local_storage.dart";
 import "secure_storage.dart";
-import "../storage_manager.dart";
 
 class StorageFactory {
   static Storage getStorage({
