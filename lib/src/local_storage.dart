@@ -17,6 +17,7 @@ class LocalStorage implements Storage {
 
   @override
   void clear() {
+    box?.flush();
     box?.clear();
   }
 
