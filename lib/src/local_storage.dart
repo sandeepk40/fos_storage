@@ -35,10 +35,4 @@ class LocalStorage implements Storage {
   Future<dynamic> getItem({required String key}) async {
     return await box?.get(key);
   }
-
-  //TODO need to implement this method based on the contract of APIGEE
-  @override
-  Future<bool> getIsLogin() async {
-    return false;
-  }
 }

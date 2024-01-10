@@ -17,8 +17,6 @@ abstract class Storage {
   void deleteItem({required String key});
 
   void clear();
-
-  Future<bool> getIsLogin();
 }
 
 Future<void> initHive() {

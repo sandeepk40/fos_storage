@@ -31,10 +31,4 @@ class SecureStorage implements Storage {
   Future<void> setItem({required String key, required dynamic value}) async {
     await secureStorage.write(key: key, value: value);
   }
-
-  //TODO need to implement this method based on the contract of APIGEE
-  @override
-  Future<bool> getIsLogin() async {
-    return true;
-  }
 }
