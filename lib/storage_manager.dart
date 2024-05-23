@@ -33,5 +33,7 @@ void initHiveUsingPath(String path) {
 }
 
 Future<void> closeBox(String boxName) async {
-  return Hive.deleteBoxFromDisk(boxName);
+  if (await Hive.boxExists(boxName)) {
+    return Hive.deleteBoxFromDisk(boxName);
+  }
 }
