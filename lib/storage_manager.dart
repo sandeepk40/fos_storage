@@ -1,5 +1,7 @@
 import "package:flutter/cupertino.dart";
 import "package:hive_flutter/hive_flutter.dart";
+import "package:path/path.dart" as path_helper;
+import "package:path_provider/path_provider.dart";
 
 import "src/storage_factory.dart";
 
@@ -19,8 +21,11 @@ abstract class Storage {
   void clear();
 }
 
-Future<void> initHive() {
-  return Hive.initFlutter();
+Future<void> initHive([String? subDir]) async {
+  // NOTE: need to comments because it using WidgetsFlutterBinding, that will not workable for isolates.
+  // return Hive.initFlutter();
+  var appDir = await getApplicationDocumentsDirectory();
+  return Hive.init(path_helper.join(appDir.path, subDir));
 }
 
 Future<void> createBox(String boxName) {
