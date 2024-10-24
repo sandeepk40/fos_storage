@@ -14,6 +14,8 @@ abstract class Storage {
 
   Future<dynamic> getItem({required String key});
 
+  dynamic getLocalItem({required String key});
+
   Future<Map<String, dynamic>?> getAllItem();
 
   void deleteItem({required String key});
