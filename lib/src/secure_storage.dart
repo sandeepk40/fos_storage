@@ -31,4 +31,9 @@ class SecureStorage implements Storage {
   Future<void> setItem({required String key, required dynamic value}) async {
     await secureStorage.write(key: key, value: value);
   }
+
+  @override
+  Future<dynamic> getLocalItem({required String key}) async {
+    return secureStorage.read(key: key);
+  }
 }
