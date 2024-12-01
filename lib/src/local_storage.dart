@@ -35,4 +35,9 @@ class LocalStorage implements Storage {
   Future<dynamic> getItem({required String key}) async {
     return await box?.get(key);
   }
+
+  @override
+  dynamic getLocalItem({required String key}) {
+    return box?.get(key);
+  }
 }
