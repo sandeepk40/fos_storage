@@ -1,3 +1,4 @@
+import "package:get_storage/get_storage.dart";
 import "package:hive/hive.dart";
 import "package:hive_flutter/hive_flutter.dart";
 
@@ -39,5 +40,17 @@ class LocalStorage implements Storage {
   @override
   dynamic getLocalItem({required String key}) {
     return box?.get(key);
+  }
+
+  @override
+  String? getItemFormGetStorage({required String key}) {
+    final box = GetStorage();
+    return box.read(key);
+  }
+
+  @override
+  void setItemForGetStoagre({required String key, required value}) {
+    final box = GetStorage();
+    box.write(key, value);
   }
 }

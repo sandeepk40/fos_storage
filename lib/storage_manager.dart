@@ -1,4 +1,5 @@
 import "package:flutter/cupertino.dart";
+import "package:get_storage/get_storage.dart" as getStorage;
 import "package:hive_flutter/hive_flutter.dart";
 import "package:path/path.dart" as path_helper;
 import "package:path_provider/path_provider.dart";
@@ -11,8 +12,10 @@ abstract class Storage {
   static Storage secureManager = StorageFactory.getStorage(isSecure: true);
 
   Future<void> setItem({required String key, required dynamic value});
+  void setItemForGetStoagre({required String key, required dynamic value});
 
   Future<dynamic> getItem({required String key});
+  String? getItemFormGetStorage({required String key});
 
   dynamic getLocalItem({required String key});
 
@@ -28,6 +31,10 @@ Future<void> initHive([String? subDir]) async {
   // return Hive.initFlutter();
   var appDir = await getApplicationDocumentsDirectory();
   return Hive.init(path_helper.join(appDir.path, subDir));
+}
+
+Future<void> initGetStorage() async {
+  await getStorage.GetStorage.init();
 }
 
 Future<void> createBox(String boxName) {

@@ -1,4 +1,5 @@
 import "package:flutter_secure_storage/flutter_secure_storage.dart";
+import "package:get_storage/get_storage.dart";
 
 import "../storage_manager.dart";
 
@@ -35,5 +36,17 @@ class SecureStorage implements Storage {
   @override
   Future<dynamic> getLocalItem({required String key}) async {
     return secureStorage.read(key: key);
+  }
+
+  @override
+  String? getItemFormGetStorage({required String key}) {
+    final box = GetStorage();
+    return box.read(key);
+  }
+
+  @override
+  void setItemForGetStoagre({required String key, required value}) {
+    final box = GetStorage();
+    box.write(key, value);
   }
 }
