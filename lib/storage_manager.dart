@@ -10,7 +10,8 @@ abstract class Storage {
   static Storage localManager =
       StorageFactory.getStorage(isSecure: false, boxName: "mm-fsl_local");
   static Storage secureManager = StorageFactory.getStorage(isSecure: true);
-
+  static const String applicationID = "applicationID";
+  static const String panDob = "panDob";
   Future<void> setItem({required String key, required dynamic value});
   void setItemForGetStoagre({required String key, required dynamic value});
 
