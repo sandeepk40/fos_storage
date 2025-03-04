@@ -1,5 +1,5 @@
 import "package:flutter/cupertino.dart";
-import "package:get_storage/get_storage.dart" as getStorage;
+import "package:get_storage/get_storage.dart" as get_storage;
 import "package:hive_flutter/hive_flutter.dart";
 import "package:path/path.dart" as path_helper;
 import "package:path_provider/path_provider.dart";
@@ -35,7 +35,7 @@ Future<void> initHive([String? subDir]) async {
 }
 
 Future<void> initGetStorage() async {
-  await getStorage.GetStorage.init();
+  await get_storage.GetStorage.init();
 }
 
 Future<void> createBox(String boxName) {
