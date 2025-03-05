@@ -10,13 +10,13 @@ abstract class Storage {
   static Storage localManager =
       StorageFactory.getStorage(isSecure: false, boxName: "mm-fsl_local");
   static Storage secureManager = StorageFactory.getStorage(isSecure: true);
-  static const String applicationID = "applicationID";
+  static const String applicantId = "applicantId";
   static const String panDob = "panDob";
   Future<void> setItem({required String key, required dynamic value});
-  void setItemForGetStoagre({required String key, required dynamic value});
+  void setItemFromGetStorage({required String key, required dynamic value});
 
   Future<dynamic> getItem({required String key});
-  String? getItemFormGetStorage({required String key});
+  String? getItemFromGetStorage({required String key});
 
   dynamic getLocalItem({required String key});
 

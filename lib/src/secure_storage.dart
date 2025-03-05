@@ -39,13 +39,13 @@ class SecureStorage implements Storage {
   }
 
   @override
-  String? getItemFormGetStorage({required String key}) {
+  String? getItemFromGetStorage({required String key}) {
     final box = GetStorage();
     return box.read(key);
   }
 
   @override
-  void setItemForGetStoagre({required String key, required value}) {
+  void setItemFromGetStorage({required String key, required value}) {
     final box = GetStorage();
     box.write(key, value);
   }
